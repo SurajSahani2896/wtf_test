@@ -1,0 +1,8 @@
+name: shared_models
+description: Shared models for FitPro ecosystem.
+version: 0.0.1
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  hive: ^2.2.3
