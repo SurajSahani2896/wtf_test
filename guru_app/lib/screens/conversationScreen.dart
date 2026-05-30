@@ -108,6 +108,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
         body: jsonEncode(localMsg.toJson()),
       );
 
+print("data from backend ${jsonDecode(response.body)}");
       if (response.statusCode == 201) {
         setState(() {
           localMsg.status = 'sent';
@@ -161,7 +162,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
   @override
   Widget build(BuildContext context) {
     // Theme colors matching user access rules
-    final bool isTrainer = widget.currentUser.role == 'trainer';
+    final bool isTrainer = widget.currentUser.role == 'member';
     final Color memberColor = Colors.blue.shade600;
     final Color trainerColor = Colors.red.shade600;
 

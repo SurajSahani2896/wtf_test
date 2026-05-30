@@ -13,60 +13,7 @@ final syncService = SyncStreamService();
 void main() async{
   syncService.startPollingPipeline();
   WidgetsFlutterBinding.ensureInitialized();
-  await Hive.initFlutter();
-
-  // Register Formats/Adapters
-  Hive.registerAdapter(UserAdapter());
-  Hive.registerAdapter(MessageAdapter());
-  Hive.registerAdapter(CallRequestAdapter());
-  Hive.registerAdapter(SessionLogAdapter());
-  Hive.registerAdapter(RoomMetaAdapter());
-
-  // 3. Open Required Database Boxes
-  final userBox = await Hive.openBox<User>('users');
-  final messageBox = await Hive.openBox<Message>('messages');
-  final requestBox = await Hive.openBox<CallRequest>('requests');
-  final sessionBox = await Hive.openBox<SessionLog>('sessions');
-
-  // 4. Seed Trainer Data (First Run Only)
-  if (userBox.isEmpty) {
-    final seedTrainer = User(
-      id: 'trainer_aarav_01',
-      role: 'trainer',
-      name: 'Aarav (Lead Trainer)',
-      email: 'aarav@fitness.com',
-      avatarUrl: 'https://images.unsplash.com/photo-1540569014015-19a7be504e3a?q=80&w=200',
-    );
-    await userBox.put(seedTrainer.id, seedTrainer);
-    
-    // Seed some mock pending data for structural realism on first run
-    await requestBox.put('req_1', CallRequest(
-      id: 'req_1',
-      memberId: 'mem_1',
-      trainerId: 'trainer_aarav_01',
-      requestedAt: DateTime.now(),
-      scheduledFor: DateTime.now().add(const Duration(days: 1)),
-      note: 'Need to review my macro breakdown and posture check.',
-      status: 'pending',
-    ));
-    
-    await messageBox.put('msg_1', Message(
-      id: 'msg_1',
-      chatId: 'chat_mem_1',
-      senderId: 'mem_1',
-      receiverId: 'trainer_aarav_01',
-      text: 'Hey Coach! Ready for the new workout routine?',
-      createdAt: DateTime.now().subtract(const Duration(minutes: 10)),
-      status: 'sent',
-    ));
-  }
-
-  // 5. Initialize Live Reactive Stream Pipeline
-  // syncService = SyncStreamService(
-  //   messageBox: messageBox,
-  //   requestBox: requestBox,
-  //   sessionBox: sessionBox,
-  // );
+  
 
   runApp(const MyApp());
 }

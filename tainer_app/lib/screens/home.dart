@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_models/models.dart';
 import 'package:tainer_app/main.dart';
 import 'package:tainer_app/screens/chat.dart';
+import 'package:tainer_app/screens/chatListScreen.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key});
@@ -48,13 +49,20 @@ class _Tile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(color: color.withOpacity(0.1), borderRadius: BorderRadius.circular(16), border: Border.all(color: color)),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(title, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: color)),
-          const SizedBox(height: 8),
-          Text(value, style: const TextStyle(fontSize: 14, color: Colors.black54)),
-        ],
+      child: GestureDetector(
+        onTap: (){
+          if(title == 'Chats'){
+            // Navigator.push(context, MaterialPageRoute(builder: (context)=> ChatListScreen()));
+          } 
+        },
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(title, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: color)),
+            const SizedBox(height: 8),
+            Text(value, style: const TextStyle(fontSize: 14, color: Colors.black54)),
+          ],
+        ),
       ),
     );
   }
